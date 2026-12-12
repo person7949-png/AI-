@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Mali:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bear-primary: #8B5E3C;
+  --bear-primary-dark: #6D472B;
+  --bear-secondary: #C89F7A;
+  --bear-cream: #FFF5E6;
+  --bear-surface: #FFFFFF;
+  --bear-surface-soft: #FDF8F2;
+  --bear-pink: #F4A6A6;
+  --bear-pink-soft: #FDECEC;
+  --bear-green: #4C8C4C;
+  --bear-green-bg: #EDF7ED;
+  --bear-red: #C9403C;
+  --bear-red-bg: #FDECEC;
+  --bear-text: #3E2723;
+  --bear-text-muted: #6D4C41;
+  --bear-border: #E8D5C4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Kanit', sans-serif;
+    color: var(--bear-text);
+    background-color: var(--bear-cream);
+    font-size: 18px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bear-cream);
+    background-image: radial-gradient(rgba(200, 159, 122, 0.14) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    color: var(--bear-text);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Mali', 'Kanit', sans-serif;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .bear-card {
+    background-color: var(--bear-surface);
+    border: 1px solid var(--bear-border);
+    border-radius: 20px;
+    box-shadow: 0 8px 24px -6px rgba(139, 94, 60, 0.1);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .bear-soft-box {
+    background-color: var(--bear-surface-soft);
+    border: 1px solid var(--bear-border);
+    border-radius: 20px;
+  }
+
+  .bear-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, box-shadow 0.16s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .bear-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  .bear-btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .bear-btn:focus-visible,
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 3px solid #8B5E3C;
+    outline-offset: 2px;
+  }
+
+  .bear-btn-primary {
+    background-color: var(--bear-primary);
+    color: #FFFFFF;
+    padding: 0.75rem 1.75rem;
+    box-shadow: 0 6px 16px -4px rgba(139, 94, 60, 0.35);
+  }
+
+  .bear-btn-primary:hover:not(:disabled) {
+    background-color: var(--bear-primary-dark);
+  }
+
+  .bear-btn-secondary {
+    background-color: #FFFFFF;
+    color: var(--bear-primary-dark);
+    border: 1.5px solid var(--bear-secondary);
+    padding: 0.65rem 1.5rem;
+  }
+
+  .bear-btn-secondary:hover:not(:disabled) {
+    background-color: var(--bear-surface-soft);
+  }
+}
+
+.paw-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.paw-list > li {
+  position: relative;
+  padding-left: 1.85rem;
+  margin-bottom: 0.65rem;
+}
+
+.paw-list > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.32rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238B5E3C'%3E%3Cellipse cx='12' cy='15.5' rx='5' ry='4.2'/%3E%3Ccircle cx='6.2' cy='9.5' r='2'/%3E%3Ccircle cx='10' cy='6.8' r='2'/%3E%3Ccircle cx='14' cy='6.8' r='2'/%3E%3Ccircle cx='17.8' cy='9.5' r='2'/%3E%3C/svg%3E");
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cocoa Bear 2D Animations */
+@keyframes bearFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes bearJump {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-14px) scale(1.04);
+  }
+  60% {
+    transform: translateY(0) scale(0.97);
+  }
+  80% {
+    transform: translateY(-5px) scale(1.01);
+  }
+}
+
+@keyframes bearWaveArm {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes bearBlink {
+  0%, 44%, 48%, 100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.1);
+  }
+}
+
+.animate-bear-float {
+  animation: bearFloat 3.4s ease-in-out infinite;
+}
+
+.animate-bear-jump {
+  animation: bearJump 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bear-wave-arm {
+  transform-origin: 42px 86px;
+  animation: bearWaveArm 1.4s ease-in-out infinite;
+}
+
+.bear-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bearBlink 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bear-float,
+  .animate-bear-jump,
+  .bear-wave-arm,
+  .bear-eye {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Radio & Checkbox custom friendly styling */
+.option-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: 16px;
+  border: 1.5px solid var(--bear-border);
+  background-color: #FFFFFF;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+  min-height: 52px;
+}
+
+.option-card:hover {
+  border-color: var(--bear-secondary);
+  background-color: var(--bear-surface-soft);
+}
+
+.option-card.is-selected {
+  border-color: var(--bear-primary);
+  background-color: #FAF0E4;
+  box-shadow: 0 0 0 1px var(--bear-primary);
+}
+
+.option-card input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--bear-primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.floating-bear-widget {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.floating-bear-widget > * {
+  pointer-events: auto;
+}
+
+@media (max-width: 640px) {
+  .floating-bear-widget {
+    right: 10px;
+    bottom: 10px;
+  }
+  .floating-bear-bubble {
+    max-width: 195px !important;
+    font-size: 13px !important;
+    padding: 8px 11px !important;
+  }
+  .floating-bear-btn svg {
+    width: 56px !important;
+    height: 56px !important;
+  }
+}

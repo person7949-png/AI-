@@ -1,0 +1,6 @@
+{
+  "name": "น้องหมีชวนรู้จัก AI",
+  "description": "เว็บไซต์ความรู้พื้นฐานปัญญาประดิษฐ์ (AI) แบบ Dynamic Content ธีมหมีสีน้ำตาลน่ารัก พร้อมแบบสอบถาม 14 บทเรียน และแบบทดสอบ 15 ข้อ",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
